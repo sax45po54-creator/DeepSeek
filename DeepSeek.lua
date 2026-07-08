@@ -190,3 +190,27 @@ game:GetService("StarterGui"):SetCore("SendNotification", {
 
 print("⭐ Скин DeepSeek полностью активирован!")
 print("💙 Ты теперь выглядишь как настоящий маскот DeepSeek!")
+-- ============================================
+-- 🔄 АВТО-СКИН ПОСЛЕ СМЕРТИ
+-- ============================================
+local function reapplySkin()
+    print("🔄 Воскресли! Снова надену скин DeepSeek...")
+    
+    -- Ждём, пока новый персонаж полностью загрузится
+    local newCharacter = player.Character
+    if not newCharacter then return end
+    
+    -- Обновляем глобальную переменную персонажа
+    character = newCharacter
+    
+    -- Повторно применяем все функции скина
+    setBlueSkin()
+    createDeepSeekShirt()
+    createDeepSeekPants()
+    createDeepSeekHead()
+    
+    print("🤖 Скин DeepSeek снова активирован!")
+end
+
+-- Подписываемся на событие воскрешения
+player.CharacterAdded:Connect(reapplySkin)
